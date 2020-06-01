@@ -48,14 +48,15 @@ This reveals the full native stack trace. However it reports everything using pr
 
 To make sense of this tombstone, you need to use `ndk-stack` which is documented [here](http://developer.android.com/ndk/guides/ndk-stack.html). That page lists a few ways to get a tombstone into `ndk-stack` via file or piping.
 
-To make integrating ndk-stack more easy, this project exposes a couple of `make` commands such as `make android-ndk-stack-{abi}`. Since symbolication of arm-v8 doesn't always produce an actionable stacktrace, we advice building and running ndk-stack against arm-v7:
+First, you will have to download the shared objects with symbols attached from the [github release page](https://github.com/mapbox/mapbox-gl-native-android/releases). They are zipped in `debuggable-objects.tar.gz` and attached to the release in `Assets`.
 
- - `make clean` # this will delete arm-v8 .so files
- - `make platform/android/gradle/configuration.gradle` # make clean removed this file
- - `make run-android-arm-v7`
- - `make android-ndk-stack` 
+Second, you will need to execute ndk-stack on these .so files together with a stacktrace:
 
-The output from `ndk-stack` will be like:
+```
+ndk-stack -sym obj/arm64-v8a -dump trace.txt 
+```
+
+This will output a symbolicated trace as shown below:
 
 ```
 ********** Crash dump: **********
